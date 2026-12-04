@@ -1,33 +1,107 @@
 <!DOCTYPE html>
 <html lang="en-GB">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CHANGE THESE FOR EACH PAGE -->
   <title>Fred Candy</title>
+
+  <!-- Shared styling -->
   <link rel="stylesheet" href="style.css">
-   <link rel="icon" type="image/png" href="./images/lollipop.png">
+
+  <!-- Material icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Website favicon -->
+  <link rel="icon" type="image/png" href="./images/lollipop.png">
 </head>
 
+
 <body>
+
   <div class="layout">
+
+    <!-- LEFT GALLERY SIDEBAR -->
     <aside class="sidebar" aria-label="Image gallery">
+
       <h2>Gallery</h2>
-      <div class="image-list" id="imageList" data-folder="fredcandy"></div>
+
+      <!-- Change the folder name for each page -->
+      <div class="image-list"
+           id="imageList"
+           data-folder="./fredcandy">
+      </div>
+
     </aside>
 
-    <main>
-      <header>
-        <p class="eyebrow">From the Super mega ultra supreme trustworthy encylopedia of all present past and future existing knowledge</p>
-        <h1>Fred Candy</h1>
-        <p class="intro">The known information on the widely sought-after Fred Candy updated for 2026 </p>
-      </header>
 
+    <!-- RIGHT COLLAPSIBLE SIDEBAR -->
+    <aside class="side-panel" id="sidePanel">
+
+      <h2 style="text-decoration: italic; font-size: 30px;">People persons</h2>
+
+      <!-- YOUR SIDE PANEL CONTENT GOES HERE -->
+
+      <ul style="list-style-type: disc; padding-left: 20px;">
+        <li style="font-size: 20px;"><a href="index.html">Fred Candy</a></li>
+        <li style="font-size: 20px;"><a href="harrychappel.html">Harry Chappel</a></li>
+        <li style="font-size: 20px;"><a href="joshiburton.html">Joshi Burton</a></li>
+        <li style="font-size: 20px;"><a href="oliverpetz.html">Oliver Petz</a></li>
+      </ul>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+          <header class="page-header">
+
+            <div class="header-content">
+              <p class="eyebrow">
+                From the Super mega ultra supreme trustworthy encylopedia of all present past and future existing knowledge
+              </p>
+
+              <h1>Fred Candy</h1>
+
+              <p class="intro">
+                Most Known information on the BIG FAT LOSER fred candy.
+              </p>
+            </div>
+
+            <button class="side-panel-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="sidePanel">
+
+              <span class="material-icons sp-icon-open">
+                keyboard_double_arrow_left
+              </span>
+
+              <span class="material-icons sp-icon-close">
+                keyboard_double_arrow_right
+              </span>
+
+            </button>
+
+          </header>
+
+
+      <!-- PAGE INFORMATION -->
       <article>
-        <section>
+
+
+        <!-- SECTION 1 -->
+              <section>
           <h2>Fred Candy</h2>
           <p>Frederick Arthur Candy <em>(fredlum autheron-candious)</em> is a human being Who spends all day standing on his feet and laying on his back But has never been Known to wash himself or take part in hygiene in any way, shape or form.</p>
         </section>
-
+        <section>
+          <h2>Physical description</h2>
+          <p>Fred Candy is a human being with a height of 1.75m and a weight of 75kg. He has brown hair and blue eyes. He has a very pale skin tone and is often seen wearing a white t-shirt and black shorts. He has a very distinct smell that is often described as "funky" or "stinky".</p>
+        </section>
         <section>
           <h2>Habitat</h2>
           <p>Fred Candy is typically found in environments where he can stand for extended periods and lay down when needed. His habitat includes both indoor and outdoor spaces but never both at once as he has not yet cracked the secrets of quantum physics.</p>
@@ -110,21 +184,41 @@
               <br>
               <li>65WPM typing speed</li>
               <br>
-              <li>GOD at staring tech especially at his favourite people</li>
+              <li>GOD at staring tech especially at jasmine hill</li>
             </ul>
         </section>
+
+
+
+        <!-- ADD MORE SECTIONS AS REQUIRED -->
+
+
       </article>
 
+
+      <!-- PAGE FOOTER -->
       <footer>
-        <p><a href="oliverpetz.html">Oliver Petz</a> 2026</p>
-        <p>Rights reserved Fred Candy ©</p>
-        <p><a href="joshiburton.html">Jorkin mcburtonson </a>I beg send photos of him</p>
+
+        <p>
+          <a href="oliverpetz.html">Oliver Petz</a> 2026
+        </p>
+
+        <p>Rights reserved Fred Candy©</p>
+
+        <p>
+          <a href="index.html">Back to Main Page</a>
+        </p>
+
       </footer>
+
     </main>
+
   </div>
 
-  <div id="imagelist" data-folder="fredcandy"></div>
 
+  <!-- SHARED JAVASCRIPT -->
   <script src="script.js"></script>
+
 </body>
 </html>
+```
