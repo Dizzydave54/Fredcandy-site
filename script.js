@@ -33,3 +33,18 @@ if (!imageList) {
         imageList.appendChild(link);
     }
 }
+
+document.querySelector(".side-panel-toggle").addEventListener("click", () => {
+  document.querySelector(".wrapper").classList.toggle("side-panel-open");
+});
+
+const toggleButton = document.querySelector(".side-panel-toggle");
+const layout = document.querySelector(".layout");
+
+toggleButton.addEventListener("click", () => {
+  layout.classList.toggle("side-panel-open");
+
+  const isOpen = layout.classList.contains("side-panel-open");
+
+  toggleButton.setAttribute("aria-expanded", isOpen);
+});
