@@ -1,0 +1,267 @@
+:root {
+  --margin-colour: #d9eee8;
+  --page-colour: #fffdf8;
+  --ink: #263b39;
+  --accent: #287566;
+  --muted: #77817e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px;
+  background: var(--margin-colour);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+/* Main layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-areas: "gallery content";
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.sidebar,
+main {
+  border-radius: 22px;
+}
+
+.sidebar {
+  padding: 22px;
+  background: #c5e4dc;
+}
+
+.sidebar h2 {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+/* Image gallery */
+
+.image-list {
+  display: grid;
+  gap: 18px;
+}
+
+.image-link {
+  display: block;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.image-link:hover,
+.image-link:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(38, 59, 57, 0.16);
+}
+
+.image-link img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  background: #e7efeb;
+  object-fit: cover;
+}
+
+.image-link span {
+  display: block;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.8);
+  font-family: Arial, sans-serif;
+  font-size: 0.86rem;
+}
+
+/* Main content */
+
+main {
+  min-width: 0;
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--page-colour);
+  box-shadow: 0 12px 36px rgba(38, 59, 57, 0.08);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.intro {
+  margin: 12px 0 34px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+article {
+  border-top: 1px solid #e8e8df;
+}
+
+article section {
+  padding: 22px 0;
+  border-bottom: 1px solid #e8e8df;
+}
+
+article h2 {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+
+article p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* Footer */
+
+footer {
+  padding-top: 28px;
+  color: #929995;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Side panel */
+
+.side-panel {
+  display: none;
+  width: 230px;
+  padding: 20px;
+  color: white;
+  background: var(--accent);
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.layout.side-panel-open {
+  grid-template-columns: 220px minmax(0, 1fr) 230px ;
+  grid-template-areas: "gallery content panel";
+}
+.side-panel-toggle {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.side-panel-toggle:hover {
+  background: #007960;
+}
+
+.sp-icon-close {
+  display: none !important;
+}
+
+.layout.side-panel-open .sp-icon-open {
+  display: none !important;
+}
+
+.layout.side-panel-open .sp-icon-close {
+  display: initial !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+  .layout,
+  .layout.side-panel-open {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "panel"
+      "gallery";
+  }
+
+  .sidebar {
+    order: initial;
+  }
+}
+
+
+/* Links */
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.side-panel a {
+  color: white;
+}
+
+.sidebar {
+  grid-area: gallery;
+}
+
+main {
+  grid-area: content;
+  min-width: 0;
+}
+
+.side-panel {
+  grid-area: panel;
+  display: none;
+  width: 230px;
+  padding: 20px;
+  color: white;
+  background: var(--accent);
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.layout.side-panel-open .side-panel {
+  display: block;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.side-panel-toggle {
+  flex-shrink: 0;
+  align-self: flex-start;
+}
