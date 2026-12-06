@@ -1,4 +1,4 @@
 # Fredcandy-site
-Official repo for FredCandy.com
+FredCandy.com Github Pages
 
-Fortnite more like fortnite
+Cheeseman
